@@ -152,52 +152,44 @@ func (a *actuator) Migrate(ctx context.Context, log logr.Logger, ex *extensionsv
 func (a *actuator) storageClasses(csidriverlvmConfig *v1alpha1.CsiDriverLvmConfig) []client.Object {
 	var (
 		csidriverlvmLinearStorageClass = &storagev1.StorageClass{
-			ObjectMeta: metav1.ObjectMeta{
-				Name: "csi-driver-lvm-linear",
-			},
+			Name:                 "csi-driver-lvm-linear",
 			Provisioner:          "lvm.csi.metal-stack.io",
 			ReclaimPolicy:        ptr.To(corev1.PersistentVolumeReclaimDelete),
 			VolumeBindingMode:    ptr.To(storagev1.VolumeBindingWaitForFirstConsumer),
-			AllowVolumeExpansion: pointer.Pointer(true),
+			AllowVolumeExpansion: new(true),
 			Parameters: map[string]string{
 				"type": "linear",
 			},
 		}
 
 		csidriverlvmMirrorStorageClass = &storagev1.StorageClass{
-			ObjectMeta: metav1.ObjectMeta{
-				Name: "csi-driver-lvm-mirror",
-			},
+			Name:                 "csi-driver-lvm-mirror",
 			Provisioner:          "lvm.csi.metal-stack.io",
 			ReclaimPolicy:        ptr.To(corev1.PersistentVolumeReclaimDelete),
 			VolumeBindingMode:    ptr.To(storagev1.VolumeBindingWaitForFirstConsumer),
-			AllowVolumeExpansion: pointer.Pointer(true),
+			AllowVolumeExpansion: new(true),
 			Parameters: map[string]string{
 				"type": "mirror",
 			},
 		}
 
 		csidriverlvmStripedStorageClass = &storagev1.StorageClass{
-			ObjectMeta: metav1.ObjectMeta{
-				Name: "csi-driver-lvm-striped",
-			},
+			Name:                 "csi-driver-lvm-striped",
 			Provisioner:          "lvm.csi.metal-stack.io",
 			ReclaimPolicy:        ptr.To(corev1.PersistentVolumeReclaimDelete),
 			VolumeBindingMode:    ptr.To(storagev1.VolumeBindingWaitForFirstConsumer),
-			AllowVolumeExpansion: pointer.Pointer(true),
+			AllowVolumeExpansion: new(true),
 			Parameters: map[string]string{
 				"type": "striped",
 			},
 		}
 
 		csidriverlvmDefaultStorageClass = &storagev1.StorageClass{
-			ObjectMeta: metav1.ObjectMeta{
-				Name: oldName,
-			},
+			Name:                 oldName,
 			Provisioner:          "lvm.csi.metal-stack.io",
 			ReclaimPolicy:        ptr.To(corev1.PersistentVolumeReclaimDelete),
 			VolumeBindingMode:    ptr.To(storagev1.VolumeBindingWaitForFirstConsumer),
-			AllowVolumeExpansion: pointer.Pointer(true),
+			AllowVolumeExpansion: new(true),
 			Parameters: map[string]string{
 				"type": "linear",
 			},
@@ -228,27 +220,27 @@ func (a *actuator) storageClasses(csidriverlvmConfig *v1alpha1.CsiDriverLvmConfi
 
 		storageClasses = append(storageClasses,
 			&storagev1.StorageClass{
-				ObjectMeta:           metav1.ObjectMeta{Name: "csi-driver-lvm-linear-encrypted"},
+				Name:                 "csi-driver-lvm-linear-encrypted",
 				Provisioner:          "lvm.csi.metal-stack.io",
 				ReclaimPolicy:        ptr.To(corev1.PersistentVolumeReclaimDelete),
 				VolumeBindingMode:    ptr.To(storagev1.VolumeBindingWaitForFirstConsumer),
-				AllowVolumeExpansion: pointer.Pointer(true),
+				AllowVolumeExpansion: new(true),
 				Parameters:           encryptedParams("linear"),
 			},
 			&storagev1.StorageClass{
-				ObjectMeta:           metav1.ObjectMeta{Name: "csi-driver-lvm-mirror-encrypted"},
+				Name:                 "csi-driver-lvm-mirror-encrypted",
 				Provisioner:          "lvm.csi.metal-stack.io",
 				ReclaimPolicy:        ptr.To(corev1.PersistentVolumeReclaimDelete),
 				VolumeBindingMode:    ptr.To(storagev1.VolumeBindingWaitForFirstConsumer),
-				AllowVolumeExpansion: pointer.Pointer(true),
+				AllowVolumeExpansion: new(true),
 				Parameters:           encryptedParams("mirror"),
 			},
 			&storagev1.StorageClass{
-				ObjectMeta:           metav1.ObjectMeta{Name: "csi-driver-lvm-striped-encrypted"},
+				Name:                 "csi-driver-lvm-striped-encrypted",
 				Provisioner:          "lvm.csi.metal-stack.io",
 				ReclaimPolicy:        ptr.To(corev1.PersistentVolumeReclaimDelete),
 				VolumeBindingMode:    ptr.To(storagev1.VolumeBindingWaitForFirstConsumer),
-				AllowVolumeExpansion: pointer.Pointer(true),
+				AllowVolumeExpansion: new(true),
 				Parameters:           encryptedParams("striped"),
 			},
 		)
@@ -269,17 +261,13 @@ func (a *actuator) storageClasses(csidriverlvmConfig *v1alpha1.CsiDriverLvmConfi
 
 func (a *actuator) getControllerObjects(csidriverlvmConfig *v1alpha1.CsiDriverLvmConfig) ([]client.Object, error) {
 	csidriverlvmServiceAccountController := &corev1.ServiceAccount{
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      "csi-driver-lvm-controller",
-			Namespace: shootNamespace,
-		},
+		Name:      "csi-driver-lvm-controller",
+		Namespace: shootNamespace,
 	}
 
 	csidriverlvmClusterRoleController := &rbacv1.ClusterRole{
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      "csi-driver-lvm-controller",
-			Namespace: shootNamespace,
-		},
+		Name:      "csi-driver-lvm-controller",
+		Namespace: shootNamespace,
 		Rules: []rbacv1.PolicyRule{
 			{
 				APIGroups: []string{""},
@@ -315,10 +303,8 @@ func (a *actuator) getControllerObjects(csidriverlvmConfig *v1alpha1.CsiDriverLv
 	}
 
 	csidriverlvmControllerClusterRoleBinding := &rbacv1.ClusterRoleBinding{
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      "csi-driver-lvm-controller",
-			Namespace: shootNamespace,
-		},
+		Name:      "csi-driver-lvm-controller",
+		Namespace: shootNamespace,
 		Subjects: []rbacv1.Subject{
 			{
 				Kind:      "ServiceAccount",
@@ -339,15 +325,13 @@ func (a *actuator) getControllerObjects(csidriverlvmConfig *v1alpha1.CsiDriverLv
 	}
 
 	csidriverlvmDeployment := &appsv1.Deployment{
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      "csi-driver-lvm-controller",
-			Namespace: shootNamespace,
-			Labels: map[string]string{
-				"app": "csi-driver-lvm-controller",
-			},
+		Name:      "csi-driver-lvm-controller",
+		Namespace: shootNamespace,
+		Labels: map[string]string{
+			"app": "csi-driver-lvm-controller",
 		},
 		Spec: appsv1.DeploymentSpec{
-			Replicas: ptr.To(int32(1)),
+			Replicas: new(int32(1)),
 			Selector: &metav1.LabelSelector{
 				MatchLabels: map[string]string{
 					"app": "csi-driver-lvm-controller",
@@ -363,13 +347,13 @@ func (a *actuator) getControllerObjects(csidriverlvmConfig *v1alpha1.CsiDriverLv
 				},
 				Spec: corev1.PodSpec{
 					SecurityContext: &corev1.PodSecurityContext{
-						RunAsNonRoot: ptr.To(true),
+						RunAsNonRoot: new(true),
 						SeccompProfile: &corev1.SeccompProfile{
 							Type: corev1.SeccompProfileTypeRuntimeDefault,
 						},
 					},
 					ServiceAccountName:            "csi-driver-lvm-controller",
-					TerminationGracePeriodSeconds: ptr.To(int64(10)),
+					TerminationGracePeriodSeconds: new(int64(10)),
 					Containers: []corev1.Container{
 						{
 							Name:            "csi-driver-lvm-controller",
@@ -377,27 +361,23 @@ func (a *actuator) getControllerObjects(csidriverlvmConfig *v1alpha1.CsiDriverLv
 							ImagePullPolicy: *csidriverlvmConfig.PullPolicy,
 							Args:            []string{"--leader-elect", "--health-probe-bind-address=:8081"},
 							SecurityContext: &corev1.SecurityContext{
-								AllowPrivilegeEscalation: pointer.Pointer(false),
+								AllowPrivilegeEscalation: new(false),
 								Capabilities: &corev1.Capabilities{
 									Drop: []corev1.Capability{"ALL"},
 								},
 							},
 							LivenessProbe: &corev1.Probe{
-								ProbeHandler: corev1.ProbeHandler{
-									HTTPGet: &corev1.HTTPGetAction{
-										Path: "/healthz",
-										Port: intstr.FromInt(8081),
-									},
+								HTTPGet: &corev1.HTTPGetAction{
+									Path: "/healthz",
+									Port: intstr.FromInt(8081),
 								},
 								InitialDelaySeconds: 15,
 								PeriodSeconds:       20,
 							},
 							ReadinessProbe: &corev1.Probe{
-								ProbeHandler: corev1.ProbeHandler{
-									HTTPGet: &corev1.HTTPGetAction{
-										Path: "/healthz",
-										Port: intstr.FromInt(8081),
-									},
+								HTTPGet: &corev1.HTTPGetAction{
+									Path: "/healthz",
+									Port: intstr.FromInt(8081),
 								},
 								InitialDelaySeconds: 5,
 								PeriodSeconds:       10,
@@ -431,30 +411,24 @@ func (a *actuator) getControllerObjects(csidriverlvmConfig *v1alpha1.CsiDriverLv
 
 func (a *actuator) getPluginObjects(csidriverlvmConfig *v1alpha1.CsiDriverLvmConfig) ([]client.Object, error) {
 	csidriverlvmDriver := &storagev1.CSIDriver{
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      "csi-driver-lvm",
-			Namespace: shootNamespace,
-		},
+		Name:      "csi-driver-lvm",
+		Namespace: shootNamespace,
 		Spec: storagev1.CSIDriverSpec{
 			VolumeLifecycleModes: []storagev1.VolumeLifecycleMode{"Persistent", "Ephemeral"},
-			PodInfoOnMount:       pointer.Pointer(true),
-			AttachRequired:       pointer.Pointer(false),
-			StorageCapacity:      pointer.Pointer(true),
+			PodInfoOnMount:       new(true),
+			AttachRequired:       new(false),
+			StorageCapacity:      new(true),
 		},
 	}
 
 	csidriverlvmServiceAccount := &corev1.ServiceAccount{
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      "csi-driver-lvm",
-			Namespace: shootNamespace,
-		},
+		Name:      "csi-driver-lvm",
+		Namespace: shootNamespace,
 	}
 
 	csidriverlvmClusterRole := &rbacv1.ClusterRole{
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      "csi-driver-lvm",
-			Namespace: shootNamespace,
-		},
+		Name:      "csi-driver-lvm",
+		Namespace: shootNamespace,
 		Rules: []rbacv1.PolicyRule{
 			{
 				APIGroups: []string{""},
@@ -502,6 +476,11 @@ func (a *actuator) getPluginObjects(csidriverlvmConfig *v1alpha1.CsiDriverLvmCon
 				Verbs:     []string{"get", "list", "watch", "update", "patch", "create", "delete"},
 			},
 			{
+				APIGroups: []string{"storage.k8s.io"},
+				Resources: []string{"volumeattributesclasses"},
+				Verbs:     []string{"get", "list", "watch"},
+			},
+			{
 				APIGroups: []string{""},
 				Resources: []string{"pods"},
 				Verbs:     []string{"get", "list", "watch"},
@@ -510,10 +489,8 @@ func (a *actuator) getPluginObjects(csidriverlvmConfig *v1alpha1.CsiDriverLvmCon
 	}
 
 	csidriverlvmClusterRoleBinding := &rbacv1.ClusterRoleBinding{
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      "csi-driver-lvm",
-			Namespace: shootNamespace,
-		},
+		Name:      "csi-driver-lvm",
+		Namespace: shootNamespace,
 		Subjects: []rbacv1.Subject{
 			{
 				Kind:      "ServiceAccount",
@@ -565,12 +542,10 @@ func (a *actuator) getPluginObjects(csidriverlvmConfig *v1alpha1.CsiDriverLvmCon
 	var hostPathTypeDir = corev1.HostPathDirectory
 
 	csidriverlvmDaemonSet := &appsv1.DaemonSet{
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      "csi-driver-lvm",
-			Namespace: shootNamespace,
-		},
+		Name:      "csi-driver-lvm",
+		Namespace: shootNamespace,
 		Spec: appsv1.DaemonSetSpec{
-			RevisionHistoryLimit: ptr.To(int32(10)),
+			RevisionHistoryLimit: new(int32(10)),
 			Selector: &metav1.LabelSelector{
 				MatchLabels: map[string]string{
 					"app": "csi-driver-lvm",
@@ -593,8 +568,8 @@ func (a *actuator) getPluginObjects(csidriverlvmConfig *v1alpha1.CsiDriverLvmCon
 							ImagePullPolicy: *csidriverlvmConfig.PullPolicy,
 							Args:            []string{"--v=5", "--csi-address=/csi/csi.sock"},
 							SecurityContext: &corev1.SecurityContext{
-								ReadOnlyRootFilesystem: pointer.Pointer(true),
-								Privileged:             pointer.Pointer(true),
+								ReadOnlyRootFilesystem: new(true),
+								Privileged:             new(true),
 							},
 							VolumeMounts: []corev1.VolumeMount{
 								{MountPath: "/csi", Name: "socket-dir"},
@@ -606,7 +581,6 @@ func (a *actuator) getPluginObjects(csidriverlvmConfig *v1alpha1.CsiDriverLvmCon
 							ImagePullPolicy: *csidriverlvmConfig.PullPolicy,
 							Args: []string{
 								"--v=5", "--csi-address=/csi/csi.sock",
-								"--feature-gates=Topology=true",
 								"--enable-capacity",
 								"--node-deployment",
 								"--strict-topology",
@@ -641,8 +615,8 @@ func (a *actuator) getPluginObjects(csidriverlvmConfig *v1alpha1.CsiDriverLvmCon
 								},
 							},
 							SecurityContext: &corev1.SecurityContext{
-								ReadOnlyRootFilesystem: pointer.Pointer(true),
-								Privileged:             pointer.Pointer(true),
+								ReadOnlyRootFilesystem: new(true),
+								Privileged:             new(true),
 							},
 							VolumeMounts: []corev1.VolumeMount{
 								{MountPath: "/csi", Name: "socket-dir"},
@@ -654,8 +628,8 @@ func (a *actuator) getPluginObjects(csidriverlvmConfig *v1alpha1.CsiDriverLvmCon
 							ImagePullPolicy: *csidriverlvmConfig.PullPolicy,
 							Args:            []string{"--v=5", "--csi-address=/csi/csi.sock"},
 							SecurityContext: &corev1.SecurityContext{
-								ReadOnlyRootFilesystem: pointer.Pointer(true),
-								Privileged:             pointer.Pointer(true),
+								ReadOnlyRootFilesystem: new(true),
+								Privileged:             new(true),
 							},
 							VolumeMounts: []corev1.VolumeMount{
 								{MountPath: "/csi", Name: "socket-dir"},
@@ -668,8 +642,8 @@ func (a *actuator) getPluginObjects(csidriverlvmConfig *v1alpha1.CsiDriverLvmCon
 							ImagePullPolicy: *csidriverlvmConfig.PullPolicy,
 							Args:            []string{"--v=5", "--csi-address=/csi/csi.sock", "--kubelet-registration-path=/var/lib/kubelet/plugins/csi-driver-lvm/csi.sock"},
 							SecurityContext: &corev1.SecurityContext{
-								ReadOnlyRootFilesystem: pointer.Pointer(false),
-								Privileged:             pointer.Pointer(true),
+								ReadOnlyRootFilesystem: new(false),
+								Privileged:             new(true),
 							},
 							Env: []corev1.EnvVar{
 								{
@@ -703,8 +677,8 @@ func (a *actuator) getPluginObjects(csidriverlvmConfig *v1alpha1.CsiDriverLvmCon
 								"--vgname=csi-lvm",
 							},
 							SecurityContext: &corev1.SecurityContext{
-								ReadOnlyRootFilesystem: pointer.Pointer(false),
-								Privileged:             pointer.Pointer(true),
+								ReadOnlyRootFilesystem: new(false),
+								Privileged:             new(true),
 							},
 							Env: []corev1.EnvVar{
 								{
@@ -723,12 +697,10 @@ func (a *actuator) getPluginObjects(csidriverlvmConfig *v1alpha1.CsiDriverLvmCon
 								PeriodSeconds:       2,
 								SuccessThreshold:    1,
 								TimeoutSeconds:      3,
-								ProbeHandler: corev1.ProbeHandler{
-									HTTPGet: &corev1.HTTPGetAction{
-										Path:   "/healthz",
-										Port:   intstr.FromInt(9898),
-										Scheme: corev1.URISchemeHTTP,
-									},
+								HTTPGet: &corev1.HTTPGetAction{
+									Path:   "/healthz",
+									Port:   intstr.FromInt(9898),
+									Scheme: corev1.URISchemeHTTP,
 								},
 							},
 							Ports: []corev1.ContainerPort{{
@@ -760,7 +732,7 @@ func (a *actuator) getPluginObjects(csidriverlvmConfig *v1alpha1.CsiDriverLvmCon
 								"--health-port=9898",
 							},
 							SecurityContext: &corev1.SecurityContext{
-								ReadOnlyRootFilesystem: pointer.Pointer(true),
+								ReadOnlyRootFilesystem: new(true),
 							},
 							TerminationMessagePath:   "/dev/termination-log",
 							TerminationMessagePolicy: terminationPolicy,
@@ -772,99 +744,77 @@ func (a *actuator) getPluginObjects(csidriverlvmConfig *v1alpha1.CsiDriverLvmCon
 					Volumes: []corev1.Volume{
 						{
 							Name: "socket-dir",
-							VolumeSource: corev1.VolumeSource{
-								HostPath: &corev1.HostPathVolumeSource{
-									Path: "/var/lib/kubelet/plugins/csi-driver-lvm",
-									Type: &hostPathTypeCreate,
-								},
+							HostPath: &corev1.HostPathVolumeSource{
+								Path: "/var/lib/kubelet/plugins/csi-driver-lvm",
+								Type: &hostPathTypeCreate,
 							},
 						},
 						{
 							Name: "mountpoint-dir",
-							VolumeSource: corev1.VolumeSource{
-								HostPath: &corev1.HostPathVolumeSource{
-									Path: "/var/lib/kubelet/pods",
-									Type: &hostPathTypeCreate,
-								},
+							HostPath: &corev1.HostPathVolumeSource{
+								Path: "/var/lib/kubelet/pods",
+								Type: &hostPathTypeCreate,
 							},
 						},
 						{
 							Name: "registration-dir",
-							VolumeSource: corev1.VolumeSource{
-								HostPath: &corev1.HostPathVolumeSource{
-									Path: "/var/lib/kubelet/plugins_registry",
-									Type: &hostPathTypeDir,
-								},
+							HostPath: &corev1.HostPathVolumeSource{
+								Path: "/var/lib/kubelet/plugins_registry",
+								Type: &hostPathTypeDir,
 							},
 						},
 						{
 							Name: "plugins-dir",
-							VolumeSource: corev1.VolumeSource{
-								HostPath: &corev1.HostPathVolumeSource{
-									Path: "/var/lib/kubelet/plugins",
-									Type: &hostPathTypeDir,
-								},
+							HostPath: &corev1.HostPathVolumeSource{
+								Path: "/var/lib/kubelet/plugins",
+								Type: &hostPathTypeDir,
 							},
 						},
 						{
 							Name: "dev-dir",
-							VolumeSource: corev1.VolumeSource{
-								HostPath: &corev1.HostPathVolumeSource{
-									Path: "/dev",
-									Type: &hostPathTypeDir,
-								},
+							HostPath: &corev1.HostPathVolumeSource{
+								Path: "/dev",
+								Type: &hostPathTypeDir,
 							},
 						},
 						{
 							Name: "mod-dir",
-							VolumeSource: corev1.VolumeSource{
-								HostPath: &corev1.HostPathVolumeSource{
-									Path: "/lib/modules",
-								},
+							HostPath: &corev1.HostPathVolumeSource{
+								Path: "/lib/modules",
 							},
 						},
 						{
 							Name: "lvmcache",
-							VolumeSource: corev1.VolumeSource{
-								HostPath: &corev1.HostPathVolumeSource{
-									Path: pointer.SafeDeref(csidriverlvmConfig.HostWritePath) + "/cache",
-									Type: &hostPathTypeCreate,
-								},
+							HostPath: &corev1.HostPathVolumeSource{
+								Path: pointer.SafeDeref(csidriverlvmConfig.HostWritePath) + "/cache",
+								Type: &hostPathTypeCreate,
 							},
 						},
 						{
 							Name: "lvmarchive",
-							VolumeSource: corev1.VolumeSource{
-								HostPath: &corev1.HostPathVolumeSource{
-									Path: pointer.SafeDeref(csidriverlvmConfig.HostWritePath) + "/archive",
-									Type: &hostPathTypeCreate,
-								},
+							HostPath: &corev1.HostPathVolumeSource{
+								Path: pointer.SafeDeref(csidriverlvmConfig.HostWritePath) + "/archive",
+								Type: &hostPathTypeCreate,
 							},
 						},
 						{
 							Name: "lvmbackup",
-							VolumeSource: corev1.VolumeSource{
-								HostPath: &corev1.HostPathVolumeSource{
-									Path: pointer.SafeDeref(csidriverlvmConfig.HostWritePath) + "/backup",
-									Type: &hostPathTypeCreate,
-								},
+							HostPath: &corev1.HostPathVolumeSource{
+								Path: pointer.SafeDeref(csidriverlvmConfig.HostWritePath) + "/backup",
+								Type: &hostPathTypeCreate,
 							},
 						},
 						{
 							Name: "lvmlock",
-							VolumeSource: corev1.VolumeSource{
-								HostPath: &corev1.HostPathVolumeSource{
-									Path: pointer.SafeDeref(csidriverlvmConfig.HostWritePath) + "/lock",
-									Type: &hostPathTypeCreate,
-								},
+							HostPath: &corev1.HostPathVolumeSource{
+								Path: pointer.SafeDeref(csidriverlvmConfig.HostWritePath) + "/lock",
+								Type: &hostPathTypeCreate,
 							},
 						},
 						{
 							Name: "cryptsetup-run",
-							VolumeSource: corev1.VolumeSource{
-								EmptyDir: &corev1.EmptyDirVolumeSource{
-									Medium: corev1.StorageMediumMemory,
-								},
+							EmptyDir: &corev1.EmptyDirVolumeSource{
+								Medium: corev1.StorageMediumMemory,
 							},
 						},
 					},
@@ -892,9 +842,7 @@ func (a *actuator) isOldCsiLvmExisting(ctx context.Context, shootNamespace strin
 	}
 
 	namespace := &corev1.Namespace{
-		ObjectMeta: metav1.ObjectMeta{
-			Name: oldNamespace,
-		},
+		Name: oldNamespace,
 	}
 	err = shootClient.Get(ctx, client.ObjectKeyFromObject(namespace), namespace)
 

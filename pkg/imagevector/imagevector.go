@@ -10,12 +10,15 @@ import (
 var imageVector imagevector.ImageVector
 
 func init() {
-	var err error
+	var (
+		caBundle *imagevector.CABundle
+		err      error
+	)
 
-	imageVector, err = imagevector.Read([]byte(charts.ImagesYAML))
+	imageVector, caBundle, err = imagevector.Read([]byte(charts.ImagesYAML))
 	runtime.Must(err)
 
-	imageVector, err = imagevector.WithEnvOverride(imageVector, imagevector.OverrideEnv)
+	imageVector, _, err = imagevector.WithEnvOverride(imageVector, caBundle, imagevector.OverrideEnv)
 	runtime.Must(err)
 }
 

@@ -6,7 +6,6 @@ import (
 	"github.com/go-logr/logr"
 	"github.com/stretchr/testify/assert"
 	corev1 "k8s.io/api/core/v1"
-	"k8s.io/utils/ptr"
 )
 
 var log = logr.New(logr.Discard().GetSink())
@@ -30,14 +29,14 @@ func TestConfig(t *testing.T) {
 			desc: "test devicePattern nil config",
 			customData: &CsiDriverLvmConfig{
 				DevicePattern: nil,
-				HostWritePath: ptr.To("/etc/lvm"),
+				HostWritePath: new("/etc/lvm"),
 			},
 			valid: false,
 		},
 		{
 			desc: "test hostWritePath nil config",
 			customData: &CsiDriverLvmConfig{
-				DevicePattern: ptr.To("/dev/loop100"),
+				DevicePattern: new("/dev/loop100"),
 				HostWritePath: nil,
 			},
 			valid: false,
@@ -45,64 +44,64 @@ func TestConfig(t *testing.T) {
 		{
 			desc: "test empty config",
 			customData: &CsiDriverLvmConfig{
-				DevicePattern: ptr.To(""),
-				HostWritePath: ptr.To(""),
+				DevicePattern: new(""),
+				HostWritePath: new(""),
 			},
 			valid: false,
 		},
 		{
 			desc: "test empty devicePattern config",
 			customData: &CsiDriverLvmConfig{
-				DevicePattern: ptr.To(""),
-				HostWritePath: ptr.To("/etc/lvm"),
+				DevicePattern: new(""),
+				HostWritePath: new("/etc/lvm"),
 			},
 			valid: false,
 		},
 		{
 			desc: "test empty hostWritePath config",
 			customData: &CsiDriverLvmConfig{
-				DevicePattern: ptr.To("/dev/loop1"),
-				HostWritePath: ptr.To(""),
+				DevicePattern: new("/dev/loop1"),
+				HostWritePath: new(""),
 			},
 			valid: false,
 		},
 		{
 			desc: "test invalid devicePattern config",
 			customData: &CsiDriverLvmConfig{
-				DevicePattern: ptr.To("[a-"),
-				HostWritePath: ptr.To("/etc/lvm"),
+				DevicePattern: new("[a-"),
+				HostWritePath: new("/etc/lvm"),
 			},
 			valid: false,
 		},
 		{
 			desc: "test not absolute hostWritePath config",
 			customData: &CsiDriverLvmConfig{
-				DevicePattern: ptr.To("[a-z]"),
-				HostWritePath: ptr.To("./etc/lvm"),
+				DevicePattern: new("[a-z]"),
+				HostWritePath: new("./etc/lvm"),
 			},
 			valid: false,
 		},
 		{
 			desc: "test not absolute hostWritePath config",
 			customData: &CsiDriverLvmConfig{
-				DevicePattern: ptr.To("[a-z]"),
-				HostWritePath: ptr.To("etc/lvm"),
+				DevicePattern: new("[a-z]"),
+				HostWritePath: new("etc/lvm"),
 			},
 			valid: false,
 		},
 		{
 			desc: "test valid config",
 			customData: &CsiDriverLvmConfig{
-				DevicePattern: ptr.To("/dev/loop10[0,1]"),
-				HostWritePath: ptr.To("/etc/lvm"),
+				DevicePattern: new("/dev/loop10[0,1]"),
+				HostWritePath: new("/etc/lvm"),
 			},
 			valid: true,
 		},
 		{
 			desc: "test valid config with encryption",
 			customData: &CsiDriverLvmConfig{
-				DevicePattern: ptr.To("/dev/loop10[0,1]"),
-				HostWritePath: ptr.To("/etc/lvm"),
+				DevicePattern: new("/dev/loop10[0,1]"),
+				HostWritePath: new("/etc/lvm"),
 				Encryption: &EncryptionConfig{
 					SecretRef: corev1.SecretReference{
 						Name:      "csi-lvm-encryption-secret",
@@ -115,8 +114,8 @@ func TestConfig(t *testing.T) {
 		{
 			desc: "test encryption missing secret name",
 			customData: &CsiDriverLvmConfig{
-				DevicePattern: ptr.To("/dev/loop10[0,1]"),
-				HostWritePath: ptr.To("/etc/lvm"),
+				DevicePattern: new("/dev/loop10[0,1]"),
+				HostWritePath: new("/etc/lvm"),
 				Encryption: &EncryptionConfig{
 					SecretRef: corev1.SecretReference{Namespace: "default"},
 				},
@@ -126,8 +125,8 @@ func TestConfig(t *testing.T) {
 		{
 			desc: "test encryption missing secret namespace",
 			customData: &CsiDriverLvmConfig{
-				DevicePattern: ptr.To("/dev/loop10[0,1]"),
-				HostWritePath: ptr.To("/etc/lvm"),
+				DevicePattern: new("/dev/loop10[0,1]"),
+				HostWritePath: new("/etc/lvm"),
 				Encryption: &EncryptionConfig{
 					SecretRef: corev1.SecretReference{Name: "csi-lvm-encryption-secret"},
 				},
